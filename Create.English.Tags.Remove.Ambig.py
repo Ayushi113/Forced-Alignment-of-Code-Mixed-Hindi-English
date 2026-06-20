@@ -1,0 +1,1 @@
+Hin_Wordlist = open().read().splitlines()

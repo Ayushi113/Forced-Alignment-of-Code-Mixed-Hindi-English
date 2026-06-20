@@ -1,0 +1,103 @@
+import tgt  # textgrid tools, 
+import sox  # https://pysox.readthedocs.io/en/latest/api.html
+import numpy as np
+import glob, re, sys, os
+
+
+# note: change paths for your machine
+data_dir = '/home/ayushi/Projects_2019/codemixed_analysis/Have-X/sample.chop.HE/mini/mini_1/'
+engwords = open('../text_data/39.Latest.Pron.EngWords.txt').read().splitlines()
+#output_dir = data_dir + '/output/'
+#phones_dir = data_dir + '/phones/'
+
+EngWords = [eng.split('\t')[0] for eng in engwords]
+
+grid_files = [fil for fil in os.listdir(data_dir) if fil.endswith('.TextGrid')]
+snd_files = [fil for fil in os.listdir(data_dir) if fil.endswith('.wav')]
+
+for grid_file in grid_files:
+    spk_id = os.path.splitext(grid_file)[0][0:5]
+    grid_file = data_dir + grid_file
+    grid = tgt.io.read_textgrid(grid_file)
+    words = grid.get_tier_by_name(spk_id + ' - words')
+  
+    timestamp_parts = []
+    labfile_text = []
+    part_start, part_end = 0.0, 0.0
+ 
+    for i, interval in enumerate(words):
+        print(i, interval.text, interval.start_time, interval.end_time)
+        if i == 0 and interval.text in EngWords:
+           print("here", interval.text)
+           part_start = interval.start_time
+           part_end = interval.end_time
+           words_annotations = words.get_annotations_between_timepoints(part_start, part_end, left_overlap=False, right_overlap=False) 
+           labfile_text.append(words_annotations)
+           print(labfile_text)
+
+           timestamp_parts.append([part_start, part_end])
+           part_start = interval.end_time
+        elif i == len(words)-1:
+           part_end = interval.end_time
+           words_annotations = words.get_annotations_between_timepoints(part_start, part_end, left_overlap=False, right_overlap=False) 
+           labfile_text.append(words_annotations)
+           print(labfile_text)
+
+           timestamp_parts.append([part_start, part_end])
+        else: 
+            start_time = interval.start_time
+            if words[i+1].text not in EngWords:
+               part_end = interval.end_time
+            elif words[i+1].text in EngWords and i != len(words)-1:
+                 part_end = interval.end_time
+                 words_annotations = words.get_annotations_between_timepoints(part_start, part_end, left_overlap=False, right_overlap=False)                                 
+                 labfile_text.append(words_annotations)
+                 timestamp_parts.append([part_start, part_end])
+                 
+
+                 part_start = interval.end_time # new part started             
+                 part_end = words[i+1].end_time 
+                 
+                 words_annotations = words.get_annotations_between_timepoints(part_start, part_end, left_overlap=False, right_overlap=False)                                 
+                 labfile_text.append(words_annotations)
+
+                 timestamp_parts.append([part_start, part_end])
+
+                 part_start = part_end
+    
+    labfile_chunks = []
+    for chunk in labfile_text:
+        ch = []
+        for intvl in chunk:
+            word = intvl.text
+            ch.append(word)
+        labfile_chunks.append(ch)
+
+    labfile_chunks = [lc for lc in labfile_chunks if len(lc) != 0]
+   
+    
+
+
+    for num, (tim, tex) in enumerate(zip(timestamp_parts, labfile_chunks)):
+        snd_file_in = grid_file
+       
+        grid_out = tgt.TextGrid()
+        sent_out = tgt.IntervalTier(0.0, tim[1], 'sentence')
+        
+        snd_file_in = re.sub('textgrids', 'wavs', snd_file_in)
+        snd_file_in = re.sub('.TextGrid', '.wav', snd_file_in)
+        snd_file_out = data_dir + "part_" + str(num) + '_' + os.path.basename(snd_file_in)
+        if tim[0] == tim[1]:
+           continue
+        else:
+           tfm = sox.Transformer()
+           tfm.trim(tim[0], tim[1])
+           tfm.rate(16000) 
+           tfm.build(snd_file_in, snd_file_out)
+
+           grid_out.add_tier(sent_out)
+           sent_out.add_annotation(tgt.Interval(0.0, tim[1], ' '.join(tex)))
+        
+           snd_file_out = os.path.basename(snd_file_out)
+           grid_file_out = re.sub('.wav', '.TextGrid', snd_file_out)
+           tgt.io.write_to_file(grid_out, data_dir + grid_file_out, format='long')       

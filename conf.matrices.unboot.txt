@@ -1,0 +1,107 @@
+['f', 'f', 'f', 'f', 'f', 'f', 'f', 'f', 'f', 'f', 'f', 'f', 'f', 'f', 'f', 'f', 'f', 'f', 'f', 'f', 'f', 'f', 'f', 'f', 'f', 'f', 'f', 'f', 'f', 'f', 'f', 'f', 'f', 'f', 'f', 'f', 'f', 'f', 'f', 'f', 'f', 'f', 'f', 'f', 'f', 'f', 'f', 'f', 'f', 'f', 'f', 'f', 'f', 'f', 'f', 'f', 'f', 'f', 'f', 'f', 'f', 'f', 'f', 'f', 'f', 'f', 'f', 'f', 'f', 'f', 'f', 'f', 'f', 'f', 'f', 'f', 'f', 'f', 'f', 'f', 'f', 'f', 'f', 'f', 'f', 'f', 'f', 'f', 'f', 'f', 'f', 'f', 'f', 'f', 'f', 'f']
+ph.f.c.z
+Confusion matrices:
+
+P-words:
+               precision    recall  f1-score   support
+
+           f       1.00      0.53      0.69        96
+          pʰ       0.00      0.00      0.00         0
+
+    accuracy                           0.53        96
+   macro avg       0.50      0.27      0.35        96
+weighted avg       1.00      0.53      0.69        96
+ 
+ J-words:
+               precision    recall  f1-score   support
+
+           J       0.78      0.25      0.38        55
+           z       0.45      0.89      0.59        37
+
+    accuracy                           0.51        92
+   macro avg       0.61      0.57      0.49        92
+weighted avg       0.64      0.51      0.47        92
+ 
+ z-words:
+               precision    recall  f1-score   support
+
+           J       0.08      1.00      0.15         2
+           z       1.00      0.73      0.84        84
+
+    accuracy                           0.73        86
+   macro avg       0.54      0.86      0.49        86
+weighted avg       0.98      0.73      0.83        86
+
+P-words:
+ ph.f.c.z   f  pʰ
+spk_pron        
+f         51  45 
+
+
+J-words:
+ ph.f.c.z   J   z
+spk_pron        
+J         14  41
+z          4  33 
+
+
+z-words:
+ ph.f.c.z   J   z
+spk_pron        
+J          2   0
+z         23  61 
+
+
+p.f.J.z
+Confusion matrices:
+
+P-words:
+               precision    recall  f1-score   support
+
+           f       1.00      0.97      0.98        96
+          pʰ       0.00      0.00      0.00         0
+
+    accuracy                           0.97        96
+   macro avg       0.50      0.48      0.49        96
+weighted avg       1.00      0.97      0.98        96
+ 
+ J-words:
+               precision    recall  f1-score   support
+
+           J       0.12      0.05      0.07        55
+           z       0.21      0.38      0.27        37
+
+    accuracy                           0.18        92
+   macro avg       0.16      0.22      0.17        92
+weighted avg       0.15      0.18      0.15        92
+ 
+ z-words:
+               precision    recall  f1-score   support
+
+           J       0.02      0.50      0.04         2
+           z       0.97      0.42      0.58        84
+
+    accuracy                           0.42        86
+   macro avg       0.50      0.46      0.31        86
+weighted avg       0.95      0.42      0.57        86
+
+P-words:
+ p.f.J.z    f  pʰ
+spk_pron        
+f         93   3 
+
+
+J-words:
+ p.f.J.z    J   z
+spk_pron        
+J          3  52
+z         23  14 
+
+
+z-words:
+ p.f.J.z    J   z
+spk_pron        
+J          1   1
+z         49  35 
+
+

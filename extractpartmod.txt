@@ -1,0 +1,34 @@
+directory$ = "C:\Users\gogoi\Desktop\Trial_cutfile\Cutfiles"
+Create Strings as file list... list 'directory$'/*.wav
+numberOfFiles = Get number of strings
+for ifile to numberOfFiles
+   select Strings list
+   fileName$ = Get string... ifile
+   Open long sound file... 'directory$'\'fileName$'
+   fileName$ = selected$("LongSound")
+   Read from file... 'directory$'\'fileName$'.TextGrid
+   	select LongSound 'fileName$'
+	  	plus TextGrid 'fileName$'
+	
+Read from file... 'directory$'\'fileName$'.TextGrid
+    n = Get number of intervals... 1
+	for i from 1 to n
+	select TextGrid 'fileName$'
+	label$=Get label of interval... 1 i
+	if label$ <> ""
+	
+	vowelstart=Get starting point... 1 i
+	vowelstart1=vowelstart-0.1
+	vowelend=Get end point... 1 i
+	vowelend1=vowelend+0.1
+	vowelmid= (vowelstart+vowelend)/2
+	#print 'vowelstart' 'vowelend'
+	select LongSound 'fileName$'
+	Extract part... 'vowelstart1' 'vowelend1' no
+	Write to WAV file... C:\Users\gogoi\Desktop\Trial_cutfile\Cutfiles\'label$'.wav
+	select TextGrid 'fileName$'
+	Extract part... 'vowelstart1' 'vowelend1' no
+	Write to text file... C:\Users\gogoi\Desktop\Trial_cutfile\Cutfiles\'label$'.TextGrid
+	
+endif
+endfor
